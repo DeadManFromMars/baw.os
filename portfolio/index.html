@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Bawsome.Online — Films</title>
+  <meta name="description" content="Short films and art projects.">
+  <meta name="theme-color" content="#060608">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Major+Mono+Display&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <canvas id="scene" aria-hidden="true"></canvas>
+
+  <div id="gate" class="gate">
+    <button class="gate-point" aria-label="Enter, with sound"></button>
+    <span class="gate-hint mono">enter &middot; sound on</span>
+  </div>
+
+  <div id="label" class="label" aria-hidden="true">
+    <div class="label-in">
+      <span class="label-rule"></span>
+      <div>
+        <div class="label-title"></div>
+        <div class="label-meta mono"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="chrome" class="chrome">
+    <button id="sound-toggle" class="chrome-btn mono">Sound <span>on</span></button>
+    <button id="index-toggle" class="chrome-btn mono">Index</button>
+  </div>
+
+  <section id="project" class="project" aria-hidden="true"></section>
+  <aside id="about" class="about" aria-hidden="true"></aside>
+  <section id="index" class="index" aria-hidden="true"></section>
+
+  <div class="letterbox lb-top"></div>
+  <div class="letterbox lb-bottom"></div>
+  <button id="back" class="back mono">&larr;&nbsp; Orbit</button>
+  <div id="flash" class="flash" aria-hidden="true"></div>
+  <div id="wipe" class="wipe" aria-hidden="true"><i></i><i></i></div>  <div class="grain" aria-hidden="true"></div>
+  <div id="theater" class="theater" aria-hidden="true"></div>
+
+  <noscript><p style="padding:2rem">This portfolio needs JavaScript and WebGL.</p></noscript>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
