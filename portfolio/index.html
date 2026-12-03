@@ -5,55 +5,24 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Bawsome.Online — Films</title>
   <meta name="description" content="Short films and art projects.">
-  <meta name="theme-color" content="#060608">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Major+Mono+Display&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css">
-  <script type="importmap">
-  {
-    "imports": {
-      "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
-      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
-    }
-  }
-  </script>
+  <meta name="theme-color" content="#000000">
+  <style>
+    /* The site (site.html) shown at 4:3, as big as fits, on black. On a narrow screen (a phone held upright)
+       a 4:3 box would be a thin strip, so there it fills the screen instead. */
+    html, body { height: 100%; margin: 0; background: #000; overflow: hidden; }
+    body { display: grid; place-items: center; }
+    iframe { display: block; border: 0; background: #060608; width: min(100vw, calc(100vh * 4 / 3)); height: min(100vh, calc(100vw * 3 / 4)); }
+    @supports (height: 100dvh) { iframe { width: min(100vw, calc(100dvh * 4 / 3)); height: min(100dvh, calc(100vw * 3 / 4)); } }
+    @media (max-width: 700px) { iframe { width: 100vw; height: 100vh; } @supports (height: 100dvh) { iframe { height: 100dvh; } } }
+  </style>
 </head>
 <body>
-  <canvas id="scene" aria-hidden="true"></canvas>
-
-  <div id="gate" class="gate">
-    <button class="gate-point" aria-label="Enter, with sound"></button>
-    <span class="gate-hint mono">enter &middot; sound on</span>
-  </div>
-
-  <div id="label" class="label" aria-hidden="true">
-    <div class="label-in">
-      <span class="label-rule"></span>
-      <div>
-        <div class="label-title"></div>
-        <div class="label-meta mono"></div>
-      </div>
-    </div>
-  </div>
-
-  <div id="chrome" class="chrome">
-    <button id="sound-toggle" class="chrome-btn mono">Sound <span>on</span></button>
-    <button id="index-toggle" class="chrome-btn mono">Index</button>
-  </div>
-
-  <section id="project" class="project" aria-hidden="true"></section>
-  <aside id="about" class="about" aria-hidden="true"></aside>
-  <section id="index" class="index" aria-hidden="true"></section>
-
-  <div class="letterbox lb-top"></div>
-  <div class="letterbox lb-bottom"></div>
-  <button id="back" class="back mono">&larr;&nbsp; Orbit</button>
-  <div id="flash" class="flash" aria-hidden="true"></div>
-  <div id="wipe" class="wipe" aria-hidden="true"><i></i><i></i></div>  <div class="grain" aria-hidden="true"></div>
-  <div id="theater" class="theater" aria-hidden="true"></div>
-
-  <noscript><p style="padding:2rem">This portfolio needs JavaScript and WebGL.</p></noscript>
-  <script type="module" src="js/main.js"></script>
+  <iframe id="site" title="Bawsome.Online — Films" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
+  <script>
+    // the same address options pass through (e.g. ?first=1), and the keys work straight away
+    const f = document.getElementById('site');
+    f.src = 'site.html' + location.search + location.hash;
+    f.addEventListener('load', () => f.focus());
+  </script>
 </body>
 </html>
